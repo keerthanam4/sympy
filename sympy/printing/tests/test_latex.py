@@ -1434,6 +1434,16 @@ def test_latex_ConditionSet():
         r"\left\{x\; \middle|\; x \in \mathbb{R} \wedge x^{2} = 1 \right\}"
     assert latex(ConditionSet(x, Eq(x**2, 1), S.UniversalSet)) == \
         r"\left\{x\; \middle|\; x^{2} = 1 \right\}"
+    assert latex(ConditionSet(x, Or(x > 1, x < 0), S.Reals)) == \
+        r"\left\{x\; \middle|\; x \in \mathbb{R} \wedge \left(x > 1 \vee x < 0\right) \right\}"
+    assert latex(ConditionSet(x, Or(x > 1, x < 0), S.UniversalSet)) == \
+        r"\left\{x\; \middle|\; x > 1 \vee x < 0 \right\}"
+    assert latex(ConditionSet(x, Xor(x > 1, x < 0), S.Reals)) == \
+        r"\left\{x\; \middle|\; x \in \mathbb{R} \wedge \left(x > 1 \veebar x < 0\right) \right\}"
+    assert latex(ConditionSet(x, Implies(x > 0, x < 1), S.Reals)) == \
+        r"\left\{x\; \middle|\; x \in \mathbb{R} \wedge \left(x > 0 \Rightarrow x < 1\right) \right\}"
+    assert latex(ConditionSet(x, Equivalent(x > 0, x < 1), S.Reals)) == \
+        r"\left\{x\; \middle|\; x \in \mathbb{R} \wedge \left(x > 0 \Leftrightarrow x < 1\right) \right\}"
 
 
 def test_latex_ComplexRegion():
