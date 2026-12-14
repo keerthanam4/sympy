@@ -355,7 +355,12 @@ class exp(ExpBase, metaclass=ExpMeta):
 
             coeffs, log_term = [coeff], None
             for term in Mul.make_args(terms):
-                term_ = logcombine(term)
+                if isinstance(term, log):
+                    term_ = term
+                elif term.has(log) and (not term.is_Add or all(a.has(log) for a in term.args)):
+                    term_ = logcombine(term)
+                else:
+                    term_ = term
                 if isinstance(term_, log):
                     if log_term is None:
                         log_term = term_.args[0]

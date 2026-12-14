@@ -879,3 +879,9 @@ def test_issue_18473():
     assert exp(x*log(sin(1/x)**2)).as_leading_term(x) == AccumBounds(0, 1)
     assert log(tan(1/x)**2).as_leading_term(x) == AccumBounds(-oo, oo)
     assert exp(2*x*(log(tan(1/x)**2))).as_leading_term(x) == AccumBounds(0, oo)
+
+
+def test_issue_28064():
+    expr = exp(y * (x + 10**6*log(2) - 10**6*log(3)))
+    assert expr.func is exp
+    assert expr.args[0] == y * (x + 10**6*log(2) - 10**6*log(3))
