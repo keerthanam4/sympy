@@ -2332,6 +2332,84 @@ __________ __________      \n\
     assert pretty(expr) == ascii_str
     assert upretty(expr) == unicode_str
 
+    expr = Product(k + 1, (k, 1, n))
+    ascii_str = (
+        "  n          \n"
+        "_____        \n"
+        " | |  (k + 1)\n"
+        " | |         \n"
+        "k = 1        "
+    )
+    unicode_str = (
+        "  n          \n"
+        "─┬─┬─        \n"
+        " │ │  (k + 1)\n"
+        " │ │         \n"
+        "k = 1        "
+    )
+    assert pretty(expr) == ascii_str
+    assert upretty(expr) == unicode_str
+    assert pretty(expr) != pretty(Product(k, (k, 1, n)) + 1)
+    assert upretty(expr) != upretty(Product(k, (k, 1, n)) + 1)
+
+    expr = Product(k/2 + 1, (k, 1, n))
+    ascii_str = (
+        "   n            \n"
+        "________        \n"
+        " |    |  /k    \\\n"
+        " |    |  |- + 1|\n"
+        " |    |  \\2    /\n"
+        " |    |         \n"
+        " k = 1          "
+    )
+    unicode_str = (
+        "   n            \n"
+        "─┬────┬─        \n"
+        " │    │  ⎛k    ⎞\n"
+        " │    │  ⎜─ + 1⎟\n"
+        " │    │  ⎝2    ⎠\n"
+        " │    │         \n"
+        " k = 1          "
+    )
+    assert pretty(expr) == ascii_str
+    assert upretty(expr) == unicode_str
+
+    expr = Product(Mod(k, 3), (k, 1, n))
+    ascii_str = (
+        "  n            \n"
+        "_____          \n"
+        " | |  (k mod 3)\n"
+        " | |           \n"
+        "k = 1          "
+    )
+    unicode_str = (
+        "  n            \n"
+        "─┬─┬─          \n"
+        " │ │  (k mod 3)\n"
+        " │ │           \n"
+        "k = 1          "
+    )
+    assert pretty(expr) == ascii_str
+    assert upretty(expr) == unicode_str
+
+    expr = Product(-k, (k, 1, n))
+    ascii_str = (
+        "  n     \n"
+        "_____   \n"
+        " | |  -k\n"
+        " | |    \n"
+        "k = 1   "
+    )
+    unicode_str = (
+        "  n     \n"
+        "─┬─┬─   \n"
+        " │ │  -k\n"
+        " │ │    \n"
+        "k = 1   "
+    )
+    assert pretty(expr) == ascii_str
+    assert upretty(expr) == unicode_str
+
 
 def test_pretty_Lambda():
     # S.IdentityFunction is a special case

@@ -505,6 +505,8 @@ class PrettyPrinter(Printer):
     def _print_Product(self, expr):
         func = expr.term
         pretty_func = self._print(func)
+        if pretty_func.binding > prettyForm.MUL and pretty_func.binding != prettyForm.NEG:
+            pretty_func = prettyForm(*pretty_func.parens())
 
         horizontal_chr = xobj('_', 1)
         corner_chr = xobj('_', 1)
